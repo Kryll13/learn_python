@@ -17,7 +17,7 @@ Lors de la création du dépôt, l'environnement réel du poste a été audité 
 | Outil / Paramètre | Constat sur ce poste | Impact pour le parcours |
 | :--- | :--- | :--- |
 | **OS & Terminal** | Windows 11 (Build `26100`), `cmd.exe` (page de codes par défaut `850`) | Dans `cmd.exe`, lance `chcp 65001` pour afficher correctement les accents UTF-8 et utilise `uv run` (ou `.venv\Scripts\activate.bat`). |
-| **Gestionnaire Python** | `uv 0.13.8` (`C:\Users\Philippe\.local\bin\uv.exe`) | Isole le projet dans `.venv` avec `CPython 3.12.9` géré par `uv`. |
+| **Gestionnaire Python** | `uv 0.13.8` (`C:\Users\Philippe\.local\bin\uv.exe`) | Isole le projet dans `.venv` avec `CPython 3.12+` (`3.14.7` sur ce poste) géré par `uv`. |
 | **Piège `PATH` détecté** | `where python` trouve d'abord `.local\bin\python.bat` (QGIS `3.12.12`) puis `WindowsApps\python.exe` ; `py` et `pip` globaux sont absents | **Ne jamais lancer `python` nu** : toujours passer par `uv run python` / `uv run pytest` ou activer `.venv\Scripts\activate.bat`. |
 | **Git** | `git version 2.56.0.windows.3` | La **configuration globale** (`git config --global`) est la référence centrale du poste (`user.name`, `user.email`, `init.defaultBranch=main`, `core.autocrlf=true`). Les autres scopes sont volontairement laissés de côté. |
 | **OpenSSH** | `OpenSSH_for_Windows_9.5p2` (`C:\Windows\System32\OpenSSH\ssh.exe` et `ssh-agent.exe`) | Sert à authentifier Git auprès de **GitHub en SSH** (`ssh -T git@github.com`). |
@@ -29,7 +29,7 @@ Lors de la création du dépôt, l'environnement réel du poste a été audité 
 | Module | Dossier | Thème principal | État initial des tests |
 | :--- | :--- | :--- | :--- |
 | **Module 00** | [`modules/00_environnement_git_ssh`](modules/00_environnement_git_ssh/README.md) | Fondamentaux `cmd.exe`, environnement isolé `uv`, Git `--global` & connexion GitHub en SSH | **Passent (100 %)** |
-| **Module 01** | [`modules/01_bases_typage_fichiers`](modules/01_bases_typage_fichiers/README.md) | Bases Python 3.12, annotations de type (`TypedDict`), `pathlib.Path`, lecture texte UTF-8 | Squelettes à compléter |
+| **Module 01** | [`modules/01_bases_typage_fichiers`](modules/01_bases_typage_fichiers/README.md) | Bases Python 3.12+, annotations de type (`TypedDict`), `pathlib.Path`, lecture texte UTF-8 | Squelettes à compléter |
 | **Module 02** | [`modules/02_structures_donnees_transformation`](modules/02_structures_donnees_transformation/README.md) | `dataclasses`, compréhensions, regroupements, tris, CSV (`newline=""`) et JSON (`ensure_ascii=False`) | Squelettes à compléter |
 | **Module 03** | [`modules/03_fonctions_erreurs_robustesse`](modules/03_fonctions_erreurs_robustesse/README.md) | Fonctions pures, exceptions métier, flux/générateurs JSONL et CLI testable (`argparse`) | Squelettes à compléter |
 | **Module 04** | [`modules/04_poo_architecture_tests`](modules/04_poo_architecture_tests/README.md) | POO pragmatique, `Protocol`, injection de dépendances, persistance JSON et tests avancés `pytest` | Squelettes à compléter |
@@ -38,7 +38,7 @@ Lors de la création du dépôt, l'environnement réel du poste a été audité 
 
 ## Commandes essentielles (`cmd.exe`)
 
-Depuis le dossier `D:\dev\learn_python2` (`cd /d D:\dev\learn_python2`) :
+Depuis le dossier `D:\dev\learn_python` (`cd /d D:\dev\learn_python`) :
 
 ```bat
 :: Passer la console en UTF-8 (accents propres)

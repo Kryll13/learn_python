@@ -79,12 +79,11 @@ def test_parse_github_ssh_config() -> None:
 
 def test_build_github_ssh_remote() -> None:
     assert (
-        build_github_ssh_remote("alice", "learn_python2")
-        == "git@github.com:alice/learn_python2.git"
+        build_github_ssh_remote("alice", "learn_python") == "git@github.com:alice/learn_python.git"
     )
     assert (
-        build_github_ssh_remote("alice", "learn_python2.git")
-        == "git@github.com:alice/learn_python2.git"
+        build_github_ssh_remote("alice", "learn_python.git")
+        == "git@github.com:alice/learn_python.git"
     )
 
 

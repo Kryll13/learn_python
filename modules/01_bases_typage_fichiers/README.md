@@ -77,7 +77,7 @@ def calculer_valeur_stock(articles: list[ArticleInventaire]) -> float:
 <details>
 <summary>Indice 1 — Normaliser un chemin et lire un fichier en UTF-8</summary>
 
-`Path(brut.strip())` nettoie les espaces superflus et gère `/` comme `\`.  
+`nettoye = brut.strip()` puis vérifie `if not nettoye: raise ValueError(...)` avant de retourner `Path(nettoye)` (qui gère `/` comme `\`).  
 Pour lire un fichier ligne par ligne :
 ```python
 with chemin.open("r", encoding="utf-8") as fichier:

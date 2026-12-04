@@ -101,7 +101,7 @@ def parse_github_ssh_config(config_text: str) -> dict[str, str]:
 def build_github_ssh_remote(utilisateur: str, depot: str) -> str:
     """Construit l'URL SSH canonique d'un dépôt GitHub.
 
-    Exemple : ``git@github.com:alice/learn_python2.git``.
+    Exemple : ``git@github.com:alice/learn_python.git``.
     """
     user_clean = utilisateur.strip()
     repo_clean = depot.strip()

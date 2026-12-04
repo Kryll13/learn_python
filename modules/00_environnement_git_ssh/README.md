@@ -14,7 +14,7 @@
 
 Imagine que tu prends les commandes d'un nouvel atelier :
 - **`cmd.exe`** est ton **tableau de bord** : c'est là que tu te déplaces de dossier en dossier (`cd`), que tu listes ce qui existe (`dir`) et que tu lances tes commandes.
-- **`uv` (`.venv`)** est ta **valise d'outils dédiée au projet** : elle contient la bonne version de Python (`3.12.9`) et les outils (`pytest`, `ruff`, `mypy`) sans jamais se mélanger aux logiciels installés ailleurs sur Windows (comme QGIS).
+- **`uv` (`.venv`)** est ta **valise d'outils dédiée au projet** : elle contient une version isolée de Python (`3.12+`) et les outils (`pytest`, `ruff`, `mypy`) sans jamais se mélanger aux logiciels installés ailleurs sur Windows (comme QGIS).
 - **`git config --global`** est ta **carte d'identité unique** enregistrée une bonne fois pour toutes pour signer tes commits. (Les autres modes de configuration Git comme `--local` ou `--system` sont volontairement mis de côté dans ce parcours.)
 - **Ta clé SSH + `ssh-agent`** forment ton **badge d'accès chiffré** pour dialoguer avec GitHub sans retaper de mot de passe.
 
@@ -28,7 +28,7 @@ Voici les commandes indispensables à pratiquer dans `cmd.exe` :
 
 ```bat
 :: 1. Changer de lecteur ET de dossier (/d est obligatoire pour passer de C: à D:)
-cd /d D:\dev\learn_python2
+cd /d D:\dev\learn_python
 
 :: 2. Afficher le contenu du dossier courant
 dir
@@ -57,7 +57,7 @@ Trois réflexes qui te feront gagner un temps fou dans `cmd.exe` :
 
 Sur ce poste Windows 11, `where python` trouve d'abord `python.bat` (lié à QGIS `3.12.12`) puis le raccourci Windows Store. Pour éviter toute confusion, on passe **toujours** par **`uv`**.
 
-Dans `cmd.exe`, depuis `D:\dev\learn_python2` :
+Dans `cmd.exe`, depuis `D:\dev\learn_python` :
 
 ```bat
 :: Vérifier que Python s'exécute bien dans .venv (doit afficher True)
@@ -71,7 +71,7 @@ uv run pytest modules/00_environnement_git_ssh/tests
 > ```bat
 > .venv\Scripts\activate.bat
 > ```
-> Ton invite affiche alors `(.venv) D:\dev\learn_python2>`. Pour en sortir, tape `deactivate`.
+> Ton invite affiche alors `(.venv) D:\dev\learn_python>`. Pour en sortir, tape `deactivate`.
 
 ---
 
@@ -154,10 +154,10 @@ ssh -T git@github.com
 ```
 GitHub doit te répondre : `Hi <ton-utilisateur>! You've successfully authenticated, but GitHub does not provide shell access.`
 
-Tu pourras ensuite relier ce dépôt à ton propre dépôt GitHub vide :
+Vérifie les dépôts distants existants avec `git remote -v`. Si le dépôt a déjà un `origin` configuré en SSH (`git@github.com:...`), tu n'as pas besoin d'en ajouter un autre ; sinon (pour un nouveau dépôt GitHub vide), relie-le ainsi :
 
 ```bat
-git remote add origin git@github.com:<ton-utilisateur>/learn_python2.git
+git remote add origin git@github.com:<ton-utilisateur>/learn_python.git
 git remote -v
 ```
 
@@ -167,7 +167,7 @@ git remote -v
 
 | Piège | Symptôme | Solution |
 | :--- | :--- | :--- |
-| **`cd D:\dossier` sans `/d`** | Le lecteur reste bloqué sur `C:\` | Toujours écrire `cd /d D:\dev\learn_python2`. |
+| **`cd D:\dossier` sans `/d`** | Le lecteur reste bloqué sur `C:\` | Toujours écrire `cd /d D:\dev\learn_python`. |
 | **Accents cassés dans `cmd.exe`** | `Ã©` au lieu de `é` | Lancer `chcp 65001` en début de session `cmd.exe`. |
 | **`python` global de QGIS** | `ModuleNotFoundError: No module named 'pytest'` | Utiliser `uv run pytest` ou activer `.venv\Scripts\activate.bat`. |
 | **Service `ssh-agent` arrêté** | `Error connecting to agent: No such file or directory` | Lancer `sc config ssh-agent start= auto` puis `net start ssh-agent` en admin. |
@@ -193,7 +193,7 @@ Le module `mod00_env/env_audit.py` fournit quatre fonctions déjà implémentée
 ```bat
 uv run python -c "import sys; print(sys.prefix); print(sys.base_prefix)"
 ```
-Les deux chemins doivent être différents (`sys.prefix` doit pointer vers `D:\dev\learn_python2\.venv`).
+Les deux chemins doivent être différents (`sys.prefix` doit pointer vers `D:\dev\learn_python\.venv`).
 
 </details>
 
@@ -229,6 +229,6 @@ Une fois les vérifications ci-dessus au vert :
 git status
 git add .
 git commit -m "chore(mod00): initialise le depot, uv et la config GitHub SSH"
-:: Une fois ton dépôt vide créé sur GitHub et relié avec "git remote add origin ..." (étape 4.5) :
+:: Si c'est la première publication d'un dépôt local relié à l'étape 4.5 :
 git push -u origin main
 ```

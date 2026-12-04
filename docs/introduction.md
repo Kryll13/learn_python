@@ -12,7 +12,7 @@ Bienvenue ! Avant d'écrire tes premières lignes de Python, ce guide te présen
 | :--- | :--- | :--- |
 | **Windows 11** | Le système d'exploitation qui héberge tes fichiers et programmes | Le bâtiment et les bureaux |
 | **Terminal (`cmd.exe`)** | L'interface texte pour te déplacer et lancer des commandes | Le tableau de bord |
-| **`uv`** | Le gestionnaire qui installe Python (`3.12.9`) et tes outils dans `.venv` | Une valise d'outils scellée par projet |
+| **`uv`** | Le gestionnaire qui installe Python (`3.12+`) et tes outils dans `.venv` | Une valise d'outils scellée par projet |
 | **Git (`--global`)** | Le système qui enregistre chaque étape propre de ton code (commits) | Une machine à remonter le temps |
 | **SSH** | Le protocole chiffré qui prouve ton identité auprès de GitHub | Un badge d'accès sans mot de passe |
 
@@ -24,7 +24,7 @@ Sous Windows 11, trois détails piègent presque tous les débutants :
 
 1. **Les lecteurs (`C:` vs `D:`) et le séparateur `\`**
    - Ton dossier utilisateur se trouve sur `C:\Users\<TonNom>` (accessible via `%USERPROFILE%`).
-   - Ce dépôt est sur un autre lecteur : `D:\dev\learn_python2`.
+   - Ce dépôt est sur un autre lecteur : `D:\dev\learn_python`.
    - En Python (`pathlib.Path`) et dans Git, le slash `/` fonctionne aussi bien que `\`, sans problème d'échappement.
 2. **Les espaces dans les noms de chemins**
    - Dès qu'un chemin contient un espace (ex. `C:\Program Files\Git`), entoure-le de guillemets doubles `"..."` dans le terminal.
@@ -53,7 +53,7 @@ L'Invite de commandes (`cmd.exe`) te permet de parler directement au système. P
 chcp 65001
 
 :: Aller sur le dossier du projet (/d est indispensable pour changer de lecteur C: -> D:)
-cd /d D:\dev\learn_python2
+cd /d D:\dev\learn_python
 
 :: Lister les fichiers et sous-dossiers
 dir
@@ -98,7 +98,7 @@ echo %ERRORLEVEL%
 Sur un poste Windows 11 où plusieurs logiciels coexistent, taper `python` tout court peut lancer le mauvais interpréteur. Lors de l'audit de ce poste, `where python` trouve d'abord `C:\Users\Philippe\.local\bin\python.bat` (lié à QGIS `3.12.12`) puis un raccourci du Microsoft Store.
 
 **`uv`** résout ce problème définitivement :
-- Il crée un dossier caché **`.venv`** dans `D:\dev\learn_python2` avec une version propre de Python (**`CPython 3.12.9`**) et les outils du projet (`pytest`, `ruff`, `mypy`).
+- Il crée un dossier caché **`.venv`** dans `D:\dev\learn_python` avec une version propre de Python (**`CPython 3.12+`**, `3.14.7` sur ce poste) et les outils du projet (`pytest`, `ruff`, `mypy`).
 - Tes autres logiciels Windows ne sont jamais modifiés.
 
 ### Comment utiliser `uv` au quotidien dans `cmd.exe`
@@ -118,7 +118,7 @@ uv run ruff check .
 uv run mypy modules
 ```
 
-> **Option alternative dans `cmd.exe` :** tu peux aussi « entrer » dans la valise une fois pour toutes dans ta fenêtre avec `.venv\Scripts\activate.bat` (et en sortir avec `deactivate`). L'invite affiche alors `(.venv) D:\dev\learn_python2>`.
+> **Option alternative dans `cmd.exe` :** tu peux aussi « entrer » dans la valise une fois pour toutes dans ta fenêtre avec `.venv\Scripts\activate.bat` (et en sortir avec `deactivate`). L'invite affiche alors `(.venv) D:\dev\learn_python>`.
 
 ### Ce que `uv` règle (Avantages)
 - **Zéro conflit** : chaque projet a son propre `.venv` et sa propre version de Python.
@@ -207,10 +207,10 @@ Pour que `git push` et `git pull` communiquent avec GitHub de façon sécurisée
 
 ## Check-list avant de commencer le Module 00
 
-Ouvre `cmd.exe` et exécute ces 5 commandes depuis `D:\dev\learn_python2` :
+Ouvre `cmd.exe` et exécute ces 5 commandes depuis `D:\dev\learn_python` :
 
 ```bat
-cd /d D:\dev\learn_python2
+cd /d D:\dev\learn_python
 chcp 65001
 uv run pytest modules/00_environnement_git_ssh/tests
 uv run ruff check .
