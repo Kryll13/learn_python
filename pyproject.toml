@@ -1,0 +1,76 @@
+[project]
+name = "learn-python-pratique"
+version = "0.1.0"
+description = "Dépôt d'apprentissage progressif de Python moderne par la pratique sous Windows 11 (cmd.exe)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+testpaths = [
+    "modules/00_environnement_git_ssh/tests",
+    "modules/01_bases_typage_fichiers/tests",
+    "modules/02_structures_donnees_transformation/tests",
+    "modules/03_fonctions_erreurs_robustesse/tests",
+    "modules/04_poo_architecture_tests/tests",
+]
+pythonpath = [
+    "modules/00_environnement_git_ssh",
+    "modules/01_bases_typage_fichiers",
+    "modules/02_structures_donnees_transformation",
+    "modules/03_fonctions_erreurs_robustesse",
+    "modules/04_poo_architecture_tests",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = [
+    "modules/00_environnement_git_ssh",
+    "modules/01_bases_typage_fichiers",
+    "modules/02_structures_donnees_transformation",
+    "modules/03_fonctions_erreurs_robustesse",
+    "modules/04_poo_architecture_tests",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+explicit_package_bases = true
+mypy_path = [
+    "modules/00_environnement_git_ssh",
+    "modules/01_bases_typage_fichiers",
+    "modules/02_structures_donnees_transformation",
+    "modules/03_fonctions_erreurs_robustesse",
+    "modules/04_poo_architecture_tests",
+]

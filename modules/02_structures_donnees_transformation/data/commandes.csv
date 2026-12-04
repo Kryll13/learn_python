@@ -1,0 +1,9 @@
+identifiant,client,ville,categorie,montant_ht,taux_tva,statut
+CMD-001,Alice Martin,Lyon,Matériel,200.00,0.20,payee
+CMD-002,Bob Lefèvre,Marseille,Logiciel,100.00,0.20,payee
+CMD-003,Alice Martin,Lyon,Périphérique,50.00,0.20,payee
+CMD-004,Chloé Bernard,Toulouse,Matériel,500.00,0.20,annulee
+CMD-005,David Moreau,Nantes,Logiciel,150.00,0.20,payee
+CMD-006,Élodie Petit,Bordeaux,Périphérique,75.00,0.20,en_attente
+CMD-007,Bob Lefèvre,Marseille,Matériel,150.00,0.20,payee
+CMD-008,Chloé Bernard,Toulouse,Logiciel,250.00,0.20,payee

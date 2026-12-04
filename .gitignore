@@ -1,0 +1,27 @@
+# Environnement virtuel Python / uv
+.venv/
+venv/
+.python-version
+
+# Caches Python et outils
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Éditeurs et OS Windows
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Fichiers locaux sensibles ou temporaires
+.env
+.env.*
+*.log
+temp/
+tmp/

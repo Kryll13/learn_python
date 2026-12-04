@@ -1,0 +1,8 @@
+{"id": "TX-01", "compte": "FR-100", "montant": 125.50, "devise": "EUR"}
+{"id": "TX-02", "compte": "US-200", "montant": 80.00, "devise": "USD"}
+{json_casse: sans_guillemets
+{"id": "TX-03", "compte": "FR-100", "montant": -10.00, "devise": "EUR"}
+{"id": "TX-04", "compte": "GB-300", "montant": 50.00, "devise": "JPY"}
+{"id": "TX-05", "compte": "FR-100", "montant": 74.50, "devise": "EUR"}
+{"compte": "FR-100", "montant": 10.00}
+{"id": "TX-06", "compte": "GB-300", "montant": 42.00, "devise": "GBP"}

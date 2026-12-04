@@ -1,0 +1,30 @@
+[
+  {
+    "identifiant": "T-01",
+    "titre": "Configurer l'environnement uv isolé",
+    "priorite": 1,
+    "statut": "terminee",
+    "tags": ["outillage", "windows"]
+  },
+  {
+    "identifiant": "T-02",
+    "titre": "Vérifier l'encodage UTF-8 des fichiers CSV",
+    "priorite": 2,
+    "statut": "en_cours",
+    "tags": ["donnees", "utf-8"]
+  },
+  {
+    "identifiant": "T-03",
+    "titre": "Écrire les tests paramétrés du service",
+    "priorite": 1,
+    "statut": "a_faire",
+    "tags": ["tests", "pytest"]
+  },
+  {
+    "identifiant": "T-04",
+    "titre": "Documenter le rituel Git local",
+    "priorite": 3,
+    "statut": "a_faire",
+    "tags": ["git", "doc"]
+  }
+]
